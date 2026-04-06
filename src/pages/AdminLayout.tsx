@@ -1,6 +1,6 @@
 import { Outlet, Link, NavLink, useNavigate } from "react-router-dom";
 import { useAdmin } from "@/context/AdminContext";
-import { LayoutDashboard, Package, ShoppingCart, BarChart3, LogOut } from "lucide-react";
+import { LayoutDashboard, Package, ShoppingCart, BarChart3, LogOut, Users, History } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { useEffect } from "react";
@@ -23,6 +23,8 @@ const AdminLayout = () => {
     { to: "/admin", icon: LayoutDashboard, label: "Dashboard", end: true },
     { to: "/admin/products", icon: Package, label: "Products" },
     { to: "/admin/orders", icon: ShoppingCart, label: "Orders" },
+    { to: "/admin/customers", icon: Users, label: "Customers" },
+    { to: "/admin/history", icon: History, label: "History" },
     { to: "/admin/reports", icon: BarChart3, label: "Reports" },
   ];
 

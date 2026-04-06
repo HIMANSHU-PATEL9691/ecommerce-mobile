@@ -1,0 +1,199 @@
+{
+  "products": [
+    {
+      "name": "Temp Mongo Check",
+      "brand": "Test",
+      "price": 999,
+      "condition": "new",
+      "description": "temp",
+      "image": "https://example.com/p.png",
+      "stock": 1,
+      "specs": {
+        "storage": "64GB",
+        "ram": "4GB",
+        "display": "6.0",
+        "battery": "3000",
+        "camera": "8MP"
+      },
+      "id": "22ea029f-90e7-4fd4-9484-14d40dbd7624"
+    },
+    {
+      "id": "1",
+      "name": "iPhone 15 Pro Max",
+      "brand": "Apple",
+      "price": 134900,
+      "originalPrice": 159900,
+      "condition": "new",
+      "description": "The most powerful iPhone ever with A17 Pro chip, titanium design, and 48MP camera system.",
+      "image": "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=600&h=600&fit=crop",
+      "stock": 12,
+      "specs": {
+        "storage": "256GB",
+        "ram": "8GB",
+        "display": "6.7\" OLED",
+        "battery": "4441 mAh",
+        "camera": "48MP + 12MP + 12MP"
+      }
+    },
+    {
+      "id": "2",
+      "name": "Samsung Galaxy S24 Ultra",
+      "brand": "Samsung",
+      "price": 129999,
+      "originalPrice": 139999,
+      "condition": "new",
+      "description": "Galaxy AI powers the ultimate smartphone experience with S Pen and 200MP camera.",
+      "image": "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=600&h=600&fit=crop",
+      "stock": 8,
+      "specs": {
+        "storage": "256GB",
+        "ram": "12GB",
+        "display": "6.8\" AMOLED",
+        "battery": "5000 mAh",
+        "camera": "200MP + 12MP + 50MP + 10MP"
+      }
+    },
+    {
+      "id": "3",
+      "name": "iPhone 14 Pro",
+      "brand": "Apple",
+      "price": 62999,
+      "condition": "used",
+      "usedGrade": "excellent",
+      "description": "Excellent condition iPhone 14 Pro with Dynamic Island and 48MP camera. Minor signs of use.",
+      "image": "https://images.unsplash.com/photo-1678685888221-cda773a3dcdb?w=600&h=600&fit=crop",
+      "stock": 3,
+      "specs": {
+        "storage": "128GB",
+        "ram": "6GB",
+        "display": "6.1\" OLED",
+        "battery": "3200 mAh",
+        "camera": "48MP + 12MP + 12MP"
+      }
+    },
+    {
+      "id": "4",
+      "name": "OnePlus 12",
+      "brand": "OnePlus",
+      "price": 64999,
+      "originalPrice": 69999,
+      "condition": "new",
+      "description": "Flagship killer with Snapdragon 8 Gen 3, Hasselblad cameras, and 100W charging.",
+      "image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&h=600&fit=crop",
+      "stock": 15,
+      "specs": {
+        "storage": "256GB",
+        "ram": "12GB",
+        "display": "6.82\" AMOLED",
+        "battery": "5400 mAh",
+        "camera": "50MP + 48MP + 64MP"
+      }
+    },
+    {
+      "id": "5",
+      "name": "Google Pixel 8 Pro",
+      "brand": "Google",
+      "price": 99999,
+      "originalPrice": 106999,
+      "condition": "new",
+      "description": "Google's best camera phone with Tensor G3 chip and 7 years of updates.",
+      "image": "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600&h=600&fit=crop",
+      "stock": 6,
+      "specs": {
+        "storage": "128GB",
+        "ram": "12GB",
+        "display": "6.7\" OLED",
+        "battery": "5050 mAh",
+        "camera": "50MP + 48MP + 48MP"
+      }
+    }
+  ],
+  "orders": [
+    {
+      "id": "ORD-001",
+      "orderDate": "2026-03-29",
+      "userId": "USR-101",
+      "userName": "John Doe",
+      "userEmail": "john@example.com",
+      "items": [
+        {
+          "product": {
+            "id": "1",
+            "name": "iPhone 15 Pro Max",
+            "brand": "Apple"
+          },
+          "quantity": 1,
+          "price": 134900
+        }
+      ],
+      "total": 134900,
+      "status": "delivered"
+    },
+    {
+      "id": "ORD-002",
+      "orderDate": "2026-03-30",
+      "userId": "USR-102",
+      "userName": "Jane Smith",
+      "userEmail": "jane@example.com",
+      "items": [
+        {
+          "product": {
+            "id": "2",
+            "name": "Samsung Galaxy S24 Ultra",
+            "brand": "Samsung"
+          },
+          "quantity": 1,
+          "price": 129999
+        }
+      ],
+      "total": 129999,
+      "status": "pending"
+    }
+  ],
+  "customers": [
+    {
+      "id": "USR-101",
+      "name": "John Doe",
+      "email": "john@example.com",
+      "totalOrders": 1,
+      "totalSpent": 134900,
+      "lastOrderDate": "2026-03-29",
+      "createdAt": "2026-03-29T12:00:00.000Z"
+    },
+    {
+      "id": "USR-102",
+      "name": "Jane Smith",
+      "email": "jane@example.com",
+      "totalOrders": 1,
+      "totalSpent": 129999,
+      "lastOrderDate": "2026-03-30",
+      "createdAt": "2026-03-30T12:00:00.000Z"
+    }
+  ],
+  "history": [
+    {
+      "id": "a54eeb08-f65f-4ec0-a45e-3b800b97fc5c",
+      "timestamp": "2026-04-01T09:03:57.851Z",
+      "entityType": "product",
+      "entityId": "22ea029f-90e7-4fd4-9484-14d40dbd7624",
+      "action": "created",
+      "description": "Product Temp Mongo Check added by admin"
+    },
+    {
+      "id": "HIST-1",
+      "timestamp": "2026-03-29T12:00:00.000Z",
+      "entityType": "order",
+      "entityId": "ORD-001",
+      "action": "created",
+      "description": "Order ORD-001 created for John Doe"
+    },
+    {
+      "id": "HIST-2",
+      "timestamp": "2026-03-30T12:00:00.000Z",
+      "entityType": "order",
+      "entityId": "ORD-002",
+      "action": "created",
+      "description": "Order ORD-002 created for Jane Smith"
+    }
+  ]
+}

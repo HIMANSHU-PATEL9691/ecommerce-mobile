@@ -120,9 +120,9 @@ export default function Cart() {
                 <span className="font-bold text-base">Total</span>
                 <span className="font-extrabold text-xl text-price">{formatPrice(totalPrice)}</span>
               </div>
-              <button className="mt-4 w-full bg-primary text-primary-foreground py-3 rounded font-bold text-sm hover:opacity-90 transition-opacity">
-                Place Order
-              </button>
+              <Link to="/checkout" className="mt-4 block w-full bg-primary text-primary-foreground py-3 rounded font-bold text-sm hover:opacity-90 transition-opacity text-center">
+                Proceed to Checkout
+              </Link>
 
               {/* Trust */}
               <div className="mt-4 grid grid-cols-3 gap-2 pt-4 border-t border-border">

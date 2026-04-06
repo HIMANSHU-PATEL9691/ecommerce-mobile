@@ -1,0 +1,13 @@
+{
+  "name": "mobile-marketplace-backend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "mongodb": "^7.1.1"
+  }
+}

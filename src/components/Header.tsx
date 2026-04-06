@@ -1,7 +1,8 @@
 import { Link, useNavigate } from "react-router-dom";
-import { ShoppingCart, Search, User, Heart, MapPin, Phone, ChevronDown } from "lucide-react";
+import { ShoppingCart, Search, User, Heart, MapPin, Phone } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { useState } from "react";
+import { useCustomerAuth } from "@/context/CustomerAuthContext";
 
 const categories = [
   { label: "All Mobiles", path: "/products" },
@@ -16,6 +17,7 @@ const categories = [
 
 export default function Header() {
   const { totalItems } = useCart();
+  const { customer, isAuthenticated } = useCustomerAuth();
   const [search, setSearch] = useState("");
   const navigate = useNavigate();
 
@@ -29,7 +31,6 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50">
-      {/* Top utility bar */}
       <div className="bg-topbar text-topbar-foreground">
         <div className="container flex h-8 items-center justify-between text-xs">
           <div className="flex items-center gap-4">
@@ -41,19 +42,16 @@ export default function Header() {
             </span>
           </div>
           <div className="flex items-center gap-4">
-            <span className="opacity-80">Orders</span>
+            <Link to={isAuthenticated ? "/profile" : "/login"} className="opacity-80 hover:opacity-100">Orders</Link>
             <span className="opacity-80">Wishlist</span>
           </div>
         </div>
       </div>
 
-      {/* Main header */}
       <div className="bg-primary">
         <div className="container flex h-14 items-center gap-4">
           <Link to="/" className="shrink-0">
-            <span className="text-xl font-extrabold text-primary-foreground tracking-tight">
-              MobiMart
-            </span>
+            <span className="text-xl font-extrabold text-primary-foreground tracking-tight">MobiMart</span>
           </Link>
 
           <form onSubmit={handleSearch} className="flex-1 max-w-xl mx-4">
@@ -86,16 +84,17 @@ export default function Header() {
               <Heart className="h-5 w-5" />
               <span className="hidden sm:inline">Wishlist</span>
             </button>
-            <Link to="/admin/login" className="flex items-center gap-1.5 px-3 py-2 rounded text-primary-foreground hover:bg-primary-foreground/10 transition-colors text-sm group relative">
+            <Link to={isAuthenticated ? "/profile" : "/login"} className="flex items-center gap-1.5 px-3 py-2 rounded text-primary-foreground hover:bg-primary-foreground/10 transition-colors text-sm">
               <User className="h-5 w-5" />
+              <span className="hidden sm:inline">{isAuthenticated ? customer?.name?.split(" ")[0] || "Profile" : "Login"}</span>
+            </Link>
+            <Link to="/admin/login" className="flex items-center gap-1.5 px-3 py-2 rounded text-primary-foreground hover:bg-primary-foreground/10 transition-colors text-sm">
               <span className="hidden sm:inline">Admin</span>
-              <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 h-1 w-1 bg-primary rounded-full group-hover:scale-150 transition-transform origin-center"></span>
             </Link>
           </div>
         </div>
       </div>
 
-      {/* Category nav */}
       <div className="bg-card border-b border-border shadow-sm overflow-x-auto">
         <div className="container flex items-center gap-0 h-10">
           {categories.map((cat) => (

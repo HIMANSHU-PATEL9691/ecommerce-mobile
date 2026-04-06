@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Zap, ChevronRight } from "lucide-react";
 import ProductCard from "@/components/ProductCard";
-import { products, brands } from "@/data/products";
+import { useAdmin } from "@/context/AdminContext";
 
 const brandLogos: Record<string, string> = {
   Apple: "🍎",
@@ -13,6 +13,11 @@ const brandLogos: Record<string, string> = {
 };
 
 export default function Home() {
+  const { products } = useAdmin();
+  const featuredImage =
+    products[0]?.image ||
+    "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&h=600&fit=crop";
+  const brands = [...new Set(products.map((p) => p.brand))];
   const newPhones = products.filter((p) => p.condition === "new").slice(0, 4);
   const usedPhones = products.filter((p) => p.condition === "used").slice(0, 4);
   const topDeals = products
@@ -58,7 +63,7 @@ export default function Home() {
             </div>
             <div className="hidden md:block">
               <img
-                src={products[0].image}
+                src={featuredImage}
                 alt="Featured phone"
                 className="w-64 h-64 object-cover rounded-xl shadow-2xl"
               />

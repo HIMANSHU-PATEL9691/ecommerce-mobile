@@ -1,12 +1,13 @@
 import { useState, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
-import { products, brands } from "@/data/products";
 import ProductCard from "@/components/ProductCard";
 import { Condition } from "@/types/product";
 import { SlidersHorizontal, X, ChevronRight, Home } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useAdmin } from "@/context/AdminContext";
 
 export default function Products() {
+  const { products } = useAdmin();
   const [searchParams] = useSearchParams();
   const initialCondition = searchParams.get("condition") as Condition | null;
   const initialBrand = searchParams.get("brand");
@@ -17,6 +18,7 @@ export default function Products() {
   const [priceRange, setPriceRange] = useState<[number, number]>([0, 200000]);
   const [sortBy, setSortBy] = useState<string>("relevance");
   const [showFilters, setShowFilters] = useState(false);
+  const brands = useMemo(() => [...new Set(products.map((p) => p.brand))], [products]);
 
   const filtered = useMemo(() => {
     let result = products.filter((p) => {

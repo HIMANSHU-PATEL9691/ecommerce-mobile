@@ -1,8 +1,8 @@
 import { useParams, Link } from "react-router-dom";
-import { products } from "@/data/products";
 import { useCart } from "@/context/CartContext";
 import { ShoppingCart, Heart, ChevronRight, Home, Shield, Truck, RotateCcw, Zap, Star } from "lucide-react";
 import ProductCard from "@/components/ProductCard";
+import { useAdmin } from "@/context/AdminContext";
 
 function formatPrice(price: number) {
   return new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(price);
@@ -10,6 +10,7 @@ function formatPrice(price: number) {
 
 export default function ProductDetail() {
   const { id } = useParams();
+  const { products } = useAdmin();
   const { addToCart } = useCart();
   const product = products.find((p) => p.id === id);
 
